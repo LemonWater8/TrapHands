@@ -1,0 +1,17 @@
+TrapHands v2.7 input stabilization
+
+Changes:
+1. UP/DOWN/LEFT/RIGHT/A now use one root-level touch path in ui.py.
+2. Child Button on_press bindings were removed to prevent duplicate or lost input.
+3. Every control flashes white for 0.10 seconds when touched.
+4. A-button valid hit-bomb input bypasses stale cooldown state.
+5. Outside the hit-bomb window, A still uses the normal anti-spam cooldown.
+
+Expected A flow:
+Enemy contact
+-> hit_pending = True
+-> player presses A
+-> root on_touch_down detects A
+-> GameArea.press_a()
+-> destroy_hit_enemy()
+-> useitem image / flash / recovery sequence

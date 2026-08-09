@@ -1,0 +1,21 @@
+TrapHands v2.5 stable input
+
+The D-pad was redesigned around two independent safeguards.
+
+1. Root-level touch routing
+   - LEFT/RIGHT/UP/DOWN are detected in TrapHandsGame.on_touch_down().
+   - The touch is handled before overlay widgets or child Button event
+     dispatch can interfere.
+   - The old lambda on_press bindings were removed to avoid duplicate
+     direction commands.
+
+2. Manual-direction protection
+   - GameArea.set_direction() always accepts the selected direction.
+   - A newly selected direction is marked manual_direction_pending.
+   - If that direction currently points into a wall, the automatic
+     movement tick keeps the direction for one tick instead of immediately
+     reversing it.
+   - The original wall-reversal rule resumes after that protected tick.
+
+This keeps the visual direction response immediate while preserving the
+original automatic movement and reverse-on-wall game rule.

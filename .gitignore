@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual Environment
+.venv/
+venv/
+.env
+
+# Buildozer
+.buildozer/
+bin/
+
+# VSCode
+.vscode/
+
+# Linux
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Logs
+*.log
+
+*.jks
+*.keystore
+*.keystore.old
